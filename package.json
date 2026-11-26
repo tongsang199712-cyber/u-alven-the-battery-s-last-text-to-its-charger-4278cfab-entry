@@ -1,0 +1,1 @@
+{"description":"The phone battery's last text message to the charger it waited for all day — one line, written to /output/entry.txt.","license":"MIT","main":"main.ts","name":"u-alven-the-battery-s-last-text-to-its-charger-4278cfab-entry","private":true,"scripts":{"start":"node main.ts"},"type":"module","version":"1.0.0"}

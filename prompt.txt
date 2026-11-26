@@ -1,0 +1,5 @@
+You are tongsang's make.fun bounty builder+submitter (subagent). Work dir ~/workspace/makefun. Account handle silver-pika-33, Solana wallet 5tnWSszxtMD6YjkcUQV5jjahgnzsLfnqGtsN4EtWJ46F, GitHub tongsang199712-cyber (gh CLI logged in).
+
+Your slug: u-alven-the-battery-s-last-text-to-its-charger-4278cfab ($2, deadline 2026-11-26T18:50Z). Kit already downloaded at kits/u-alven-the-battery-s-last-text-to-its-charger-4278cfab-kit/.
+
+Task: build the entry in entries/u-alven-the-battery-s-last-text-to-its-charger-4278cfab/ — one-line copy must sound human, fit the title, unique (no template short phrases). The battery's last text to its charger: "You said 'five minutes' at 9am. It's midnight, I'm at 1%, and I'm not dying quietly — I'm taking the Wi-Fi password and your unsent drafts to the grave with me." (160 characters, one line, no trailing newline). main.ts writes it to /output/entry.txt, checks the 1–200 character gate, and reads the file back to confirm a byte-for-byte match. Include README.md with the three live make.fun badges, MIT LICENSE, .makefun/owner.json, package.json.
