@@ -1,46 +1,46 @@
-// Entry for the make.fun bounty "The Battery's Last Text to Its Charger"
-// (u-alven-the-battery-s-last-text-to-its-charger-4278cfab).
+// The Battery's Last Text to Its Charger — make.fun entry
+// slug: u-alven-the-battery-s-last-text-to-its-charger-4278cfab
 //
-// The task: write the phone battery's final text message to the charger
-// it waited for all day, one line of plain text of at most 200
-// characters, to /output/entry.txt.
+// A dying phone battery sends one final message to the charger that
+// kept promising to show up. The output contract is strict: a single
+// line of plain text, 1-200 characters, written to /output/entry.txt
+// with no trailing newline.
 //
-// Why this line: it is addressed straight at the charger, and it is
-// built on one concrete, lived grievance — the "five minutes" promised
-// at 9am that never came — instead of a generic dying-battery moan.
-// The voice is needy and spiteful at once, the way a person actually
-// texts someone who stood them up all day. The turn comes at the end:
-// the battery does not go quietly, it takes revenge on the way out,
-// stealing the Wi-Fi password and the unsent drafts. A last text with
-// a grudge is funnier on a second read than a sad goodbye.
+// Drafting notes: the joke lives in the broken appointment. "Five
+// minutes" was promised in the morning; by midnight the battery is
+// at 1% and past pleading, so it speaks to the charger directly and
+// the farewell turns into petty theft — it leaves with the two
+// things the owner will actually miss.
+
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 
-const LINE =
-  "You said 'five minutes' at 9am. It's midnight, I'm at 1%, and I'm not dying quietly — I'm taking the Wi-Fi password and your unsent drafts to the grave with me.";
+const OUTPUT_PATH = "/output/entry.txt";
+const MAX_CHARS = 200;
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", LINE, "utf8");
+const message =
+  "You said five minutes at 9 a.m. It's midnight, I'm at 1%, and I'm done waiting: the Wi-Fi password and your unsent drafts die with me.";
 
-// Check the gate ourselves before trusting the write: 1 to 200
-// characters, a single line, no trailing newline, not only whitespace.
-if (LINE.length < 1 || LINE.length > 200) {
-  throw new Error(`Line length ${LINE.length} is outside the 1-200 gate.`);
-}
-if (LINE.includes("\n") || LINE.includes("\r")) {
-  throw new Error("Line must be a single line with no newline characters.");
-}
-if (LINE.trim().length === 0) {
-  throw new Error("Line must not be only whitespace.");
-}
-
-// Read the file back and compare byte-for-byte, so a silent write
-// failure can never slip through unnoticed.
-const readBack = readFileSync("/output/entry.txt", "utf8");
-if (readBack !== LINE) {
-  throw new Error(
-    `Read-back mismatch: wrote ${JSON.stringify(LINE)} but read ${JSON.stringify(readBack)}.`,
-  );
+function assertSendable(text: string): void {
+  if (text.length === 0 || text.length > MAX_CHARS) {
+    throw new Error(`length ${text.length} breaks the 1-${MAX_CHARS} limit`);
+  }
+  if (/[\r\n]/.test(text)) {
+    throw new Error("a last text is one line — no line breaks allowed");
+  }
+  if (text.trim() !== text) {
+    throw new Error("no leading or trailing whitespace");
+  }
 }
 
-console.log(`Wrote ${LINE.length} characters:`);
-console.log(LINE);
+assertSendable(message);
+
+mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
+writeFileSync(OUTPUT_PATH, message, { encoding: "utf8" });
+
+const onDisk = readFileSync(OUTPUT_PATH, "utf8");
+if (onDisk !== message) {
+  throw new Error("verification failed: file contents differ from the message");
+}
+
+console.log(`sent (${message.length} chars): ${message}`);

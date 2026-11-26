@@ -4,13 +4,13 @@
 [![rank](https://make.fun/badge/u-alven-the-battery-s-last-text-to-its-charger-4278cfab/tongsang199712-cyber/u-alven-the-battery-s-last-text-to-its-charger-4278cfab-entry/rank.svg)](https://make.fun/bounty/u-alven-the-battery-s-last-text-to-its-charger-4278cfab/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-alven-the-battery-s-last-text-to-its-charger-4278cfab)
 [![reward](https://make.fun/badge/u-alven-the-battery-s-last-text-to-its-charger-4278cfab/tongsang199712-cyber/u-alven-the-battery-s-last-text-to-its-charger-4278cfab-entry/reward.svg)](https://make.fun/bounty/u-alven-the-battery-s-last-text-to-its-charger-4278cfab?utm_source=github&utm_medium=readme&utm_campaign=u-alven-the-battery-s-last-text-to-its-charger-4278cfab)
 
-The phone battery's last text message to the charger it waited for all day, in one line of 200 characters or fewer: no explanation, no second sentence, just one broken promise and a grudge carried to the grave. This program writes that line to `/output/entry.txt`.
+The phone battery's last text message to the charger it waited for all day, in one line of 200 characters or fewer: a five-minute promise made at 9 a.m., a midnight goodbye at 1%, and a parting theft — the Wi-Fi password and the unsent drafts die with it. This program writes that line to `/output/entry.txt`.
 
 ## The line
 
-> You said 'five minutes' at 9am. It's midnight, I'm at 1%, and I'm not dying quietly — I'm taking the Wi-Fi password and your unsent drafts to the grave with me.
+> You said five minutes at 9 a.m. It's midnight, I'm at 1%, and I'm done waiting: the Wi-Fi password and your unsent drafts die with me.
 
-One line, 160 characters, no trailing newline.
+One line, 134 characters, no trailing newline.
 
 ## Run it
 
